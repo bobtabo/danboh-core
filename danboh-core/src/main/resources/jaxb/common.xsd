@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+
+    Danboh is a Source Code Generation program developed by BobTabo.
+    The original developer is Matobato of Providence.com.
+
+    Copyright (c) 2009 BobTabo. All Rights Reserved.
+
+-->
+<xs:schema version="1.0"
+			xmlns:xs="http://www.w3.org/2001/XMLSchema"
+			xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+			xmlns:annox="http://annox.dev.java.net"
+			jxb:extensionBindingPrefixes="annox"
+			jxb:version="2.1">
+
+	<!-- バインド型 -->
+	<xs:annotation>
+		<xs:appinfo>
+			<jxb:globalBindings>
+			     <jxb:javaType name="java.lang.Integer"
+			                   xmlType="xs:int"
+			                   parseMethod="new"
+			                   printMethod="toString"/>
+			     <jxb:javaType name="java.lang.Double"
+			                   xmlType="xs:double"
+			                   parseMethod="new"
+			                   printMethod="toString"/>
+			     <jxb:javaType name="boolean"
+			                   xmlType="xs:boolean"
+			                   parseMethod="javax.xml.bind.DatatypeConverter.parseBoolean"
+			                   printMethod="javax.xml.bind.DatatypeConverter.printBoolean"/>
+			</jxb:globalBindings>
+		</xs:appinfo>
+	</xs:annotation>
+</xs:schema>

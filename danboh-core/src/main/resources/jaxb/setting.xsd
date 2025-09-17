@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+
+    Danboh is a Source Code Generation program developed by BobTabo.
+    The original developer is Matobato of Providence.com.
+
+    Copyright (c) 2009 BobTabo. All Rights Reserved.
+
+-->
+<xs:schema version="1.0"
+			xmlns:xs="http://www.w3.org/2001/XMLSchema"
+			xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+			xmlns:annox="http://annox.dev.java.net"
+			jxb:extensionBindingPrefixes="annox"
+			jxb:version="2.1">
+
+	<!-- 共通定義 -->
+	<xs:include schemaLocation="common.xsd" />
+
+	<!-- 生成ファイル種別 -->
+	<xs:simpleType name="SourceType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="enum" />
+			<xs:enumeration value="table" />
+			<xs:enumeration value="web" />
+			<xs:enumeration value="batch" />
+			<xs:enumeration value="mail" />
+			<xs:enumeration value="singleFile" />
+			<xs:enumeration value="multiFile" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- 生成ファイルのサブ種別 -->
+	<xs:simpleType name="SourceSubType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="action" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- エンコード -->
+	<xs:complexType name="Encode">
+		<xs:sequence>
+			<xs:element name="vm" type="xs:string" minOccurs="0"/>
+			<xs:element name="output" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- 読込Googleスプレッド -->
+	<xs:complexType name="Spread">
+		<xs:attribute name="name" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="category" type="xs:string" default="" use="optional" />
+		<xs:attribute name="id" type="xs:string" default=""/>
+	</xs:complexType>
+	<xs:complexType name="Google">
+		<xs:sequence>
+			<xs:element name="table" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="spread" type="Spread" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:attribute name="skip" type="xs:string" default=""/>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="web" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="spread" type="Spread" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:attribute name="skip" type="xs:string" default=""/>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="enum" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="spread" type="Spread" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:attribute name="skip" type="xs:string" default=""/>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="batch" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="spread" type="Spread" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:attribute name="skip" type="xs:string" default=""/>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="mail" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="spread" type="Spread" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+					<xs:attribute name="skip" type="xs:string" default=""/>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="appName" type="xs:string" use="required" />
+		<xs:attribute name="clientKey" type="xs:string" use="required" />
+	</xs:complexType>
+
+	<!-- 読込XMLファイル -->
+	<xs:complexType name="Xml">
+		<xs:sequence>
+			<xs:element name="resource" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="table" type="xs:string" minOccurs="0"/>
+						<xs:element name="web" type="xs:string" minOccurs="0"/>
+						<xs:element name="enum" type="xs:string" minOccurs="0"/>
+						<xs:element name="batch" type="xs:string" minOccurs="0"/>
+						<xs:element name="mail" type="xs:string" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="export" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="removeOldOutput" type="xs:boolean" default="false" minOccurs="0" />
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="import" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- 多重度種別 -->
+	<xs:simpleType name="MultiplicityType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="OneToOne" />
+			<xs:enumeration value="ManyToOne" />
+			<xs:enumeration value="OneToMany" />
+			<xs:enumeration value="ManyToMany" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- データベース種別 -->
+	<xs:simpleType name="DatabaseType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PostgreSQL" />
+			<xs:enumeration value="MySQL" />
+		</xs:restriction>
+	</xs:simpleType>
+
+	<!-- 外部キー -->
+	<xs:complexType name="ForeignKey">
+		<xs:attribute name="multiplicity" type="MultiplicityType" use="required" />
+		<xs:attribute name="output" type="xs:boolean" use="required" />
+	</xs:complexType>
+
+	<!-- 生成 -->
+	<xs:complexType name="Generated">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="show" type="xs:boolean" default="false" use="optional"/>
+	</xs:complexType>
+
+	<!-- 出力ファイル要素 -->
+	<xs:complexType name="Output">
+		<xs:attribute name="projectRoot" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="packageRoot" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="packagePrefix" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="packageSuffix" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="template" type="xs:string" />
+		<xs:attribute name="type" type="SourceType" />
+		<xs:attribute name="subType" type="SourceSubType" use="optional"/>
+		<xs:attribute name="extention" type="xs:string" default="java" />
+		<xs:attribute name="path" type="xs:string" default="src/main/java" />
+		<xs:attribute name="prefix" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="suffix" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="excludesCategory" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="existsDataCheckMethod" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="overwrite" type="xs:boolean" default="true" use="optional"/>
+		<xs:attribute name="nativeToAscii" type="xs:boolean" default="false" use="optional"/>
+		<xs:attribute name="headerComment" type="xs:string" default="" use="optional"/>
+		<xs:attribute name="author" type="xs:boolean" default="false" use="optional"/>
+		<xs:attribute name="skip" type="xs:string" default=""/>
+	</xs:complexType>
+
+	<!-- 型変換要素 -->
+	<xs:complexType name="Conversion">
+		<xs:attribute name="sql" type="xs:string" use="required" />
+		<xs:attribute name="type" type="xs:string" use="required" />
+	</xs:complexType>
+
+	<!-- 設定 -->
+	<xs:element name="setting" type="Setting"/>
+	<xs:complexType name="Setting">
+	    <xs:annotation>
+	        <xs:appinfo>
+	            <annox:annotate target="class">@javax.xml.bind.annotation.XmlRootElement</annox:annotate>
+	        </xs:appinfo>
+	    </xs:annotation>
+	    <xs:sequence>
+			<xs:element name="root" type="xs:string" />
+			<xs:element name="package" type="xs:string" minOccurs="0"/>
+			<xs:element name="author" type="xs:string" minOccurs="0"/>
+			<xs:element name="encode" type="Encode" minOccurs="0"/>
+			<xs:element name="google" type="Google" minOccurs="0"/>
+			<xs:element name="xml" type="Xml" minOccurs="0"/>
+			<xs:element name="generated" type="Generated" minOccurs="0"/>
+			<xs:element name="database">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="type" type="DatabaseType" minOccurs="0"/>
+						<xs:element name="timestamp" type="xs:string" minOccurs="0"/>
+						<xs:element name="foreignKeys" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="foreignKey" type="ForeignKey" minOccurs="1" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="conversions" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="conversion" type="Conversion" minOccurs="1" maxOccurs="unbounded"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="outputs" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="output" type="Output" minOccurs="1" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+	    </xs:sequence>
+	</xs:complexType>
+</xs:schema>

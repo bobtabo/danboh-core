@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+
+    Danboh is a Source Code Generation program developed by BobTabo.
+    The original developer is Matobato of Providence.com.
+
+    Copyright (c) 2009 BobTabo. All Rights Reserved.
+
+-->
+<xs:schema version="1.0"
+			xmlns:xs="http://www.w3.org/2001/XMLSchema"
+			xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+			xmlns:annox="http://annox.dev.java.net"
+			jxb:extensionBindingPrefixes="annox"
+			jxb:version="2.1">
+
+	<!-- 共通定義 -->
+	<xs:include schemaLocation="common.xsd" />
+
+	<!-- 定義項目 -->
+	<xs:complexType name="RelationField">
+		<xs:sequence>
+			<xs:element name="entityName" type="xs:string" />
+			<xs:element name="tableName" type="xs:string" />
+			<xs:element name="fieldName" type="xs:string" />
+			<xs:element name="multiplicity" type="xs:string" />
+			<xs:element name="mappedBy" type="xs:string" />
+			<xs:element name="joinColumn" type="xs:string" />
+			<xs:element name="classpath" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ColumnField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="column" type="xs:string" />
+			<xs:element name="field" type="xs:string" />
+			<xs:element name="type" type="xs:string" />
+			<xs:element name="int" type="xs:int" />
+			<xs:element name="dec" type="xs:int" />
+			<xs:element name="pk" type="xs:boolean" />
+			<xs:element name="unsigned" type="xs:boolean" />
+			<xs:element name="notNull" type="xs:boolean" />
+			<xs:element name="autoIncrement" type="xs:boolean" />
+			<xs:element name="defaultValue" type="xs:string" />
+			<xs:element name="enums" type="xs:string" />
+			<xs:element name="sequence" type="xs:string" />
+			<xs:element name="unique" type="xs:string" />
+			<xs:element name="index1" type="xs:string" />
+			<xs:element name="index2" type="xs:string" />
+			<xs:element name="index3" type="xs:string" />
+			<xs:element name="index4" type="xs:string" />
+			<xs:element name="index5" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="EnumValueField">
+		<xs:sequence>
+			<xs:element name="label" type="xs:string" />
+			<xs:element name="key" type="xs:string" />
+			<xs:element name="value" type="xs:int" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="EnumField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="className" type="xs:string" />
+			<xs:element name="category" type="xs:string" />
+			<xs:element name="values" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="value" type="EnumValueField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DtoPropertyField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="field" type="xs:string" />
+			<xs:element name="type" type="xs:string" />
+			<xs:element name="defaultValue" type="xs:string" />
+			<xs:element name="table" type="xs:string" />
+			<xs:element name="tableColumn" type="xs:string" />
+			<xs:element name="enum" type="xs:string" />
+			<xs:element name="input" type="xs:boolean" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DtoField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="className" type="xs:string" />
+			<xs:element name="category" type="xs:string" />
+			<xs:element name="properties" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="property" type="DtoPropertyField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="Token">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="set" />
+			<xs:enumeration value="check" />
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="ActionEventField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="method" type="xs:string" />
+			<xs:element name="backward" type="xs:string" />
+			<xs:element name="forward" type="xs:string" />
+			<xs:element name="validate" type="xs:boolean" />
+			<xs:element name="token" type="Token" />
+			<xs:element name="descprition" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ValidateField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<!-- 必須 -->
+			<xs:element name="required" type="xs:boolean" default="false" />
+			<!-- 最小桁数 -->
+			<xs:element name="min" type="xs:string" default="" />
+			<!-- 最大桁数 -->
+			<xs:element name="max" type="xs:string" default="" />
+			<!-- 整数部桁数 -->
+			<xs:element name="precision" type="xs:string" default="" />
+			<!-- 小数部桁数 -->
+			<xs:element name="scale" type="xs:string" default="" />
+			<!-- 日付形式 -->
+			<xs:element name="dateFormat" type="xs:string" />
+			<!-- メールアドレス -->
+			<xs:element name="email" type="xs:boolean" />
+			<!-- URL -->
+			<xs:element name="url" type="xs:boolean" />
+			<!-- 正規表現 -->
+			<xs:element name="regex" type="xs:string" />
+			<!-- OGNL -->
+			<xs:element name="ognl" type="xs:string" />
+			<!-- 半角英数字 -->
+			<xs:element name="alphaNumeric" type="xs:boolean" default="false" />
+			<!-- 半角数字 -->
+			<xs:element name="numeric" type="xs:boolean" default="false" />
+			<!-- 半角ｶﾀｶﾅ -->
+			<xs:element name="halfKana" type="xs:boolean" default="false" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MessageField">
+		<xs:sequence>
+			<xs:element name="key" type="xs:string" />
+			<xs:element name="type" type="xs:string" />
+			<xs:element name="message" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ActionField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="className" type="xs:string" />
+			<xs:element name="category" type="xs:string" />
+			<xs:element name="events" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="event" type="ActionEventField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ProcessArgField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="property" type="xs:string" />
+			<xs:element name="type" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ProcessField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="method" type="xs:string" />
+			<xs:element name="result" type="xs:string" />
+			<xs:element name="resultType" type="xs:string" />
+			<xs:element name="arg" type="ProcessArgField" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SendField">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="method" type="xs:string" />
+		</xs:sequence>
+	</xs:complexType>
+
+	<!-- ENUM定義書 -->
+	<xs:complexType name="EnumDefinition">
+	    <xs:annotation>
+	        <xs:appinfo>
+	            <annox:annotate target="class">@javax.xml.bind.annotation.XmlRootElement</annox:annotate>
+	        </xs:appinfo>
+	    </xs:annotation>
+		<xs:sequence>
+			<xs:element name="enum" type="EnumField" />
+		</xs:sequence>
+		<xs:attribute name="sheetName" type="xs:string" use="required" />
+	</xs:complexType>
+
+	<!-- テーブル定義書 -->
+	<xs:complexType name="TableDefinition">
+	    <xs:annotation>
+	        <xs:appinfo>
+	            <annox:annotate target="class">@javax.xml.bind.annotation.XmlRootElement</annox:annotate>
+	        </xs:appinfo>
+	    </xs:annotation>
+		<xs:sequence>
+			<xs:element name="name" type="xs:string" />
+			<xs:element name="tableName" type="xs:string" />
+			<xs:element name="cols" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="col" type="ColumnField" minOccurs="1" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="relations" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="relation" type="RelationField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="sheetName" type="xs:string" use="required" />
+	</xs:complexType>
+
+	<!-- Web定義書 -->
+	<xs:complexType name="WebDefinition">
+	    <xs:annotation>
+	        <xs:appinfo>
+	            <annox:annotate target="class">@javax.xml.bind.annotation.XmlRootElement</annox:annotate>
+	        </xs:appinfo>
+	    </xs:annotation>
+		<xs:sequence>
+			<xs:element name="dto" type="DtoField" />
+			<xs:element name="subDtos" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="dto" type="DtoField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="actions" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="action" type="ActionField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="validates" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="validate" type="ValidateField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="messages" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="message" type="MessageField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="sheetName" type="xs:string" use="required" />
+	</xs:complexType>
+
+	<!-- バッチ定義書 -->
+	<xs:complexType name="BatchDefinition">
+	    <xs:annotation>
+	        <xs:appinfo>
+	            <annox:annotate target="class">@javax.xml.bind.annotation.XmlRootElement</annox:annotate>
+	        </xs:appinfo>
+	    </xs:annotation>
+		<xs:sequence>
+			<xs:element name="dto" type="DtoField" />
+			<xs:element name="subDtos" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="dto" type="DtoField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="process" type="ProcessField" />
+		</xs:sequence>
+		<xs:attribute name="sheetName" type="xs:string" use="required" />
+	</xs:complexType>
+
+	<!-- メール定義書 -->
+	<xs:complexType name="MailDefinition">
+	    <xs:annotation>
+	        <xs:appinfo>
+	            <annox:annotate target="class">@javax.xml.bind.annotation.XmlRootElement</annox:annotate>
+	        </xs:appinfo>
+	    </xs:annotation>
+		<xs:sequence>
+			<xs:element name="dto" type="DtoField" />
+			<xs:element name="subDtos" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="dto" type="DtoField" minOccurs="0" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="send" type="SendField" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+		<xs:attribute name="sheetName" type="xs:string" use="required" />
+	</xs:complexType>
+
+	<!-- 定義 -->
+	<xs:element name="enum" type="EnumDefinition" />
+	<xs:element name="table" type="TableDefinition" />
+	<xs:element name="web" type="WebDefinition" />
+	<xs:element name="batch" type="BatchDefinition" />
+	<xs:element name="mail" type="MailDefinition" />
+</xs:schema>
